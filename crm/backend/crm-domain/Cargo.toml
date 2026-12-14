@@ -1,0 +1,14 @@
+[package]
+name = "platform-crm-domain"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+platform-common = { path = "../../../core/backend/crates/common" }
+platform-core-domain = { path = "../../../core/backend/crates/core-domain" }
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+sqlx.workspace = true

@@ -1,0 +1,27 @@
+[package]
+name = "platform-worker"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[lib]
+name = "platform_worker"
+path = "src/lib.rs"
+
+[[bin]]
+name = "platform-worker"
+path = "src/main.rs"
+
+[dependencies]
+platform-common = { path = "../common" }
+platform-db = { path = "../db" }
+platform-core-domain = { path = "../core-domain" }
+platform-events = { path = "../events" }
+tokio.workspace = true
+axum.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+tracing.workspace = true
+sqlx.workspace = true

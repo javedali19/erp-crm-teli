@@ -1,0 +1,902 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   NEXUS Enterprise Design System — Professional Edition
+   Premium design tokens, typography, and visual language
+   ========================================================================== */
+
+:root {
+  /* Core palette */
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #1e293b;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: #f8fafc;
+  --accent-foreground: #0f172a;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --border-subtle: #f1f5f9;
+  --input: #e2e8f0;
+  --ring: #2563eb;
+  --radius: 0.625rem;
+
+  /* Professional extended palette */
+  --nexus-navy: #0A0F1C;
+  --nexus-deep: #0C1222;
+  --nexus-blue: #2563EB;
+  --nexus-indigo: #6366F1;
+  --nexus-violet: #8B5CF6;
+  --nexus-cyan: #06B6D4;
+  --nexus-emerald: #10B981;
+  --nexus-surface: #FFFFFF;
+  --nexus-surface-hover: #F8FAFC;
+  --nexus-border: #E2E8F0;
+  --nexus-border-light: #F1F5F9;
+  --nexus-text-primary: #0F172A;
+  --nexus-text-secondary: #475569;
+  --nexus-text-tertiary: #94A3B8;
+
+  /* Shadows - Layered depth system */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+  --shadow-card: 0 0 0 1px rgba(0,0,0,0.02), 0 1px 3px rgba(0,0,0,0.03), 0 6px 16px rgba(0,0,0,0.03);
+  --shadow-card-hover: 0 0 0 1px rgba(0,0,0,0.03), 0 4px 12px rgba(0,0,0,0.05), 0 12px 28px rgba(0,0,0,0.04);
+  --shadow-elevated: 0 0 0 1px rgba(0,0,0,0.02), 0 4px 8px rgba(0,0,0,0.04), 0 16px 40px rgba(0,0,0,0.06);
+}
+
+html.dark {
+  --background: #090d16;
+  --foreground: #f8fafc;
+  --card: #0f172a;
+  --card-foreground: #f8fafc;
+  --popover: #0f172a;
+  --popover-foreground: #f8fafc;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #1e293b;
+  --accent-foreground: #f8fafc;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #1e293b;
+  --border-subtle: #172033;
+  --input: #1e293b;
+  --ring: #3b82f6;
+}
+
+/* ==========================================================================
+   Base Typography & Body
+   ========================================================================== */
+body {
+  color: var(--foreground);
+  background-color: var(--background);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.011em;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.025em;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   Refined Scrollbars — Minimal & Clean
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ==========================================================================
+   Smooth Micro-Transitions (Global)
+   ========================================================================== */
+button, a, input, select, textarea {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-duration: 150ms;
+}
+
+/* ==========================================================================
+   Focus Rings — Clean & Accessible
+   ========================================================================== */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
+}
+
+/* ==========================================================================
+   Table Styling — Enterprise Grade
+   ========================================================================== */
+html.light table th {
+  background-color: #f8fafc;
+  color: #475569;
+  font-weight: 600;
+  border-color: #e2e8f0;
+}
+
+html.light table td {
+  border-color: #f1f5f9;
+  color: #334155;
+}
+
+html.light tr:hover td {
+  background-color: #f8fafc;
+}
+
+/* ==========================================================================
+   Light-Theme Transforms — Legacy Dark-Class Overrides
+   ========================================================================== */
+html.light .bg-slate-900,
+html.light .bg-slate-950,
+html.light .bg-slate-900\/90,
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/70,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/50,
+html.light .bg-slate-900\/40,
+html.light .bg-slate-900\/30,
+html.light .bg-slate-900\/20,
+html.light .bg-slate-950\/90,
+html.light .bg-slate-950\/80,
+html.light .bg-slate-950\/60 {
+  background-color: #ffffff;
+  border-color: #e2e8f0;
+}
+
+html.light .bg-slate-800,
+html.light .bg-slate-800\/90,
+html.light .bg-slate-800\/80,
+html.light .bg-slate-800\/70,
+html.light .bg-slate-800\/60,
+html.light .bg-slate-800\/50,
+html.light .bg-slate-800\/40,
+html.light .bg-slate-800\/30 {
+  background-color: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+html.light .border-slate-800,
+html.light .border-slate-700,
+html.light .border-slate-800\/80,
+html.light .border-slate-800\/60,
+html.light .border-slate-700\/80,
+html.light .border-slate-700\/60,
+html.light .border-slate-700\/50 {
+  border-color: #e2e8f0;
+}
+
+html.light .divide-slate-800 > :not([hidden]) ~ :not([hidden]),
+html.light .divide-slate-700 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #f1f5f9;
+}
+
+html.light .text-slate-400 {
+  color: #64748b;
+}
+
+html.light .text-slate-300 {
+  color: #334155;
+}
+
+html.light .text-slate-200 {
+  color: #1e293b;
+}
+
+html.light .text-slate-100 {
+  color: #0f172a;
+}
+
+html.light h1.text-white,
+html.light h2.text-white,
+html.light h3.text-white,
+html.light h4.text-white,
+html.light p.text-white,
+html.light td.text-white,
+html.light span.text-white:not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-purple-"]):not([class*="bg-indigo-"]):not([class*="bg-red-"]):not([class*="bg-cyan-"]):not([class*="bg-amber-"]):not([class*="bg-sky-"]):not([class*="bg-primary"]):not([class*="rounded-full"]),
+html.light div.text-white:not([class*="bg-blue-"]):not([class*="bg-emerald-"]):not([class*="bg-rose-"]):not([class*="bg-purple-"]):not([class*="bg-indigo-"]):not([class*="bg-red-"]):not([class*="bg-cyan-"]):not([class*="bg-amber-"]):not([class*="bg-sky-"]):not([class*="bg-primary"]):not([class*="rounded-full"]) {
+  color: #0f172a;
+}
+
+html.light input.bg-slate-950,
+html.light input.bg-slate-900,
+html.light select.bg-slate-950,
+html.light select.bg-slate-900,
+html.light textarea.bg-slate-950,
+html.light textarea.bg-slate-900 {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+html.light input.bg-slate-950::placeholder,
+html.light input.bg-slate-900::placeholder {
+  color: #94a3b8;
+}
+
+
+/* ==========================================================================
+   PROFESSIONAL SIDEBAR SYSTEM
+   ========================================================================== */
+.nexus-sidebar {
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfd 100%);
+  border-right: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 1px 0 8px rgba(0, 0, 0, 0.02);
+}
+
+.nexus-sidebar-brand {
+  background: linear-gradient(135deg, var(--nexus-blue) 0%, var(--nexus-indigo) 100%);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.nexus-sidebar-item {
+  border-radius: 10px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.nexus-sidebar-item:hover {
+  background: linear-gradient(135deg, #f1f5f9, #f8fafc);
+  transform: translateX(2px);
+}
+
+.nexus-sidebar-item.active {
+  background: linear-gradient(135deg, #eff6ff, #eef2ff);
+  color: var(--nexus-blue);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--nexus-blue);
+}
+
+.nexus-sidebar-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  background: linear-gradient(180deg, var(--nexus-blue), var(--nexus-indigo));
+  border-radius: 0 3px 3px 0;
+}
+
+/* ==========================================================================
+   PROFESSIONAL TOP NAVIGATION
+   ========================================================================== */
+.nexus-topnav {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.nexus-topnav-search {
+  background: #f1f5f9;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nexus-topnav-search:focus-within {
+  background: #ffffff;
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+/* ==========================================================================
+   PREMIUM DASHBOARD CARD SYSTEM
+   ========================================================================== */
+.nexus-metric-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.nexus-metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.08), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.nexus-metric-card:hover {
+  border-color: rgba(37, 99, 235, 0.2);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.nexus-metric-card:hover::before {
+  opacity: 1;
+  background: linear-gradient(90deg, var(--nexus-blue), var(--nexus-indigo));
+}
+
+/* Section Cards */
+.nexus-section-card {
+  background: #ffffff;
+  border: 1px solid rgba(226, 232, 240, 0.7);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.nexus-section-card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(241, 245, 249, 0.8);
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+}
+
+
+/* ==========================================================================
+   PREMIUM AUTH PAGES — Enterprise-Grade Visual System
+   ========================================================================== */
+
+/* ---- Animated Gradient Orbs ---- */
+.auth-orb-1 {
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, transparent 65%);
+  animation: authOrb1 14s ease-in-out infinite;
+  filter: blur(40px);
+}
+.auth-orb-2 {
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, transparent 65%);
+  animation: authOrb2 18s ease-in-out infinite;
+  filter: blur(50px);
+}
+.auth-orb-3 {
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, transparent 65%);
+  animation: authOrb3 11s ease-in-out infinite;
+  filter: blur(35px);
+}
+
+@keyframes authOrb1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-40px, 25px) scale(1.08); }
+  50% { transform: translate(20px, -20px) scale(0.92); }
+  75% { transform: translate(-15px, 40px) scale(1.04); }
+}
+@keyframes authOrb2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(35px, -25px) scale(1.1); }
+  66% { transform: translate(-25px, 20px) scale(0.94); }
+}
+@keyframes authOrb3 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+  50% { transform: translate(25px, -35px) scale(1.15); opacity: 1; }
+}
+
+/* ---- Grid Pattern ---- */
+.auth-grid-pattern {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* ---- Sparkle Animation ---- */
+.auth-sparkle {
+  animation: authSparkle 3s ease-in-out infinite;
+}
+@keyframes authSparkle {
+  0%, 100% { opacity: 0.6; transform: scale(1) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.25) rotate(20deg); }
+}
+
+/* ---- Animated Gradient Text ---- */
+.auth-gradient-text {
+  background: linear-gradient(135deg, #60a5fa, #818cf8, #c084fc, #60a5fa);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: authGradientText 5s ease infinite;
+}
+@keyframes authGradientText {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---- Glassmorphism Cards (Dark Panel) ---- */
+.auth-glass-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ---- Stat Cards ---- */
+.auth-stat-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.008));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.auth-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+}
+.auth-stat-card:hover {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* ---- Pulsing Status Dot ---- */
+.auth-pulse-dot {
+  animation: authPulse 2.5s ease-in-out infinite;
+}
+@keyframes authPulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+}
+
+/* ---- Trust Badge ---- */
+.auth-trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: all 0.2s ease;
+}
+.auth-trust-badge:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* =========================================================================
+   Right Form Panel — Premium Card System
+   ========================================================================= */
+.auth-form-panel {
+  position: relative;
+  background: #f8fafc;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 70% 0%, rgba(219, 234, 254, 0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 30% 100%, rgba(224, 231, 255, 0.2) 0%, transparent 70%);
+}
+
+.auth-form-card {
+  background: white;
+  border-radius: 24px;
+  border: 1px solid rgba(226, 232, 240, 0.6);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.02),
+    0 1px 2px rgba(0, 0, 0, 0.02),
+    0 4px 8px rgba(0, 0, 0, 0.02),
+    0 12px 28px rgba(0, 0, 0, 0.04),
+    0 32px 64px rgba(0, 0, 0, 0.02);
+  position: relative;
+  overflow: hidden;
+}
+.auth-form-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 10%, rgba(255,255,255,0.9) 50%, transparent 90%);
+}
+
+/* ---- Premium Input Fields ---- */
+.auth-input {
+  background: #fafbfc;
+  border: 1.5px solid #e2e8f0;
+  outline: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  font-weight: 400;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+.auth-input::placeholder {
+  color: #a1afc4;
+  font-weight: 400;
+}
+.auth-input:hover {
+  border-color: #cbd5e1;
+  background: #f8fafb;
+}
+.auth-input:focus {
+  background: #ffffff;
+  border-color: #3b82f6;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.02),
+    0 0 0 3px rgba(59, 130, 246, 0.1),
+    0 1px 3px rgba(59, 130, 246, 0.05);
+}
+
+/* ---- Gradient Submit Button ---- */
+.auth-submit-btn {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 30%, #4f46e5 70%, #6366f1 100%);
+  background-size: 250% 250%;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 4px 14px rgba(37, 99, 235, 0.3),
+    0 1px 3px rgba(37, 99, 235, 0.2);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  letter-spacing: 0.01em;
+  position: relative;
+  overflow: hidden;
+}
+.auth-submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transition: left 0.5s ease;
+}
+.auth-submit-btn:hover:not(:disabled)::before {
+  left: 100%;
+}
+.auth-submit-btn:hover:not(:disabled) {
+  background-position: 100% 0%;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.15) inset,
+    0 8px 24px rgba(37, 99, 235, 0.35),
+    0 2px 6px rgba(37, 99, 235, 0.25);
+  transform: translateY(-2px);
+}
+.auth-submit-btn:active:not(:disabled) {
+  transform: translateY(0px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 2px 6px rgba(37, 99, 235, 0.25);
+}
+
+/* ---- SSO Buttons ---- */
+.auth-sso-btn {
+  background: white;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), inset 0 1px 0 rgba(255,255,255,0.8);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+.auth-sso-btn:hover:not(:disabled) {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255,255,255,0.9);
+  transform: translateY(-2px);
+}
+.auth-sso-btn:active:not(:disabled) {
+  transform: translateY(0px);
+  background: #f1f5f9;
+}
+
+/* ---- Test Accounts Container ---- */
+.auth-test-accounts-card {
+  background: linear-gradient(135deg, rgba(239, 246, 255, 0.5), rgba(238, 242, 255, 0.3));
+  border: 1px solid rgba(191, 219, 254, 0.4);
+  backdrop-filter: blur(8px);
+}
+
+/* ---- Test Account Button ---- */
+.auth-test-account-btn {
+  background: white;
+  border: 1px solid rgba(226, 232, 240, 0.7);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.auth-test-account-btn:hover {
+  border-color: #93c5fd;
+  background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ---- Alert Animation ---- */
+.auth-alert-animate {
+  animation: authAlertIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes authAlertIn {
+  from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---- Trend Indicator ---- */
+.auth-trend-up {
+  color: #34d399;
+  font-size: 10px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* ---- Page Entrance Animation ---- */
+.auth-page-enter {
+  animation: authPageEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes authPageEnter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Stagger children animation ---- */
+.auth-stagger > * {
+  animation: authStaggerIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.auth-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.auth-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.auth-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.auth-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.auth-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.auth-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+.auth-stagger > *:nth-child(7) { animation-delay: 0.35s; }
+.auth-stagger > *:nth-child(8) { animation-delay: 0.4s; }
+.auth-stagger > *:nth-child(9) { animation-delay: 0.45s; }
+.auth-stagger > *:nth-child(10) { animation-delay: 0.5s; }
+@keyframes authStaggerIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Custom Checkbox ---- */
+.auth-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #cbd5e1;
+  border-radius: 5px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  flex-shrink: 0;
+}
+.auth-checkbox:checked {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  border-color: #2563eb;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+}
+.auth-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.auth-checkbox:hover {
+  border-color: #94a3b8;
+}
+
+/* ---- Divider with label ---- */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+}
+
+/* ---- Seamless Panel Transition ---- */
+.auth-panel-edge {
+  position: absolute;
+  top: 0;
+  right: -1px;
+  bottom: 0;
+  width: 80px;
+  background: linear-gradient(90deg, transparent, rgba(248, 250, 252, 0.15));
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* =========================================================================
+   Auth Branding Panel — Light-Mode Override Protection
+   ========================================================================= */
+html.light .auth-brand-panel .text-white { color: #ffffff !important; }
+html.light .auth-brand-panel .text-slate-300,
+html.light .auth-brand-panel .text-slate-300\/90 { color: #cbd5e1 !important; }
+html.light .auth-brand-panel .text-slate-400,
+html.light .auth-brand-panel .text-slate-400\/80 { color: #94a3b8 !important; }
+html.light .auth-brand-panel .text-slate-500 { color: #64748b !important; }
+html.light .auth-brand-panel .text-slate-200 { color: #e2e8f0 !important; }
+html.light .auth-brand-panel .text-slate-100 { color: #f1f5f9 !important; }
+html.light .auth-brand-panel h1.text-white,
+html.light .auth-brand-panel h2.text-white,
+html.light .auth-brand-panel span.text-white,
+html.light .auth-brand-panel p.text-white,
+html.light .auth-brand-panel div.text-white { color: #ffffff !important; }
+html.light .auth-brand-panel .bg-slate-900\/80 { background-color: rgba(15, 23, 42, 0.8) !important; }
+html.light .auth-brand-panel .bg-slate-800\/60 { background-color: rgba(30, 41, 59, 0.6) !important; }
+html.light .auth-brand-panel .border-slate-700\/80,
+html.light .auth-brand-panel .border-slate-700\/60,
+html.light .auth-brand-panel .border-slate-800,
+html.light .auth-brand-panel .border-slate-800\/80 { border-color: rgba(51, 65, 85, 0.4) !important; }
+html.light .auth-brand-panel .border-slate-700,
+html.light .auth-brand-panel .border-slate-700\/50 { border-color: rgba(51, 65, 85, 0.5) !important; }
+
+
+/* ==========================================================================
+   PROFESSIONAL DASHBOARD UTILITIES
+   ========================================================================== */
+
+/* Subtle page entrance for dashboard content */
+.nexus-page-enter {
+  animation: nexusPageEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes nexusPageEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Staggered entrance for dashboard grid items */
+.nexus-stagger > * {
+  animation: nexusStaggerIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.nexus-stagger > *:nth-child(1) { animation-delay: 0s; }
+.nexus-stagger > *:nth-child(2) { animation-delay: 0.05s; }
+.nexus-stagger > *:nth-child(3) { animation-delay: 0.1s; }
+.nexus-stagger > *:nth-child(4) { animation-delay: 0.15s; }
+.nexus-stagger > *:nth-child(5) { animation-delay: 0.2s; }
+.nexus-stagger > *:nth-child(6) { animation-delay: 0.25s; }
+.nexus-stagger > *:nth-child(7) { animation-delay: 0.3s; }
+.nexus-stagger > *:nth-child(8) { animation-delay: 0.35s; }
+@keyframes nexusStaggerIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Premium hover-lift for any interactive card */
+.nexus-lift {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nexus-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Subtle breathing animation for live indicators */
+.nexus-breathe {
+  animation: nexusBreathe 3s ease-in-out infinite;
+}
+@keyframes nexusBreathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Gradient border animation for premium elements */
+.nexus-gradient-border {
+  position: relative;
+}
+.nexus-gradient-border::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--nexus-blue), var(--nexus-indigo), var(--nexus-violet));
+  border-radius: 2px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.nexus-gradient-border:hover::after {
+  opacity: 1;
+}
+
+/* Premium badge pill */
+.nexus-badge-live {
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  animation: nexusBadgePulse 3s ease-in-out infinite;
+}
+@keyframes nexusBadgePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.15); }
+  50% { box-shadow: 0 0 0 4px rgba(16, 185, 129, 0); }
+}
+
+/* Glass effect for overlays and dropdowns */
+.nexus-glass {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(226, 232, 240, 0.5);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* Floating action button style */
+.nexus-fab {
+  background: linear-gradient(135deg, var(--nexus-blue), var(--nexus-indigo));
+  color: white;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nexus-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
+}
+
+/* ==========================================================================
+   LOADING SKELETON
+   ========================================================================== */
+.nexus-skeleton {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: nexusSkeleton 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+@keyframes nexusSkeleton {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

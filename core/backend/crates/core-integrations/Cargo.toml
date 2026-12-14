@@ -1,0 +1,28 @@
+[package]
+name = "platform-core-integrations"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+platform-common = { path = "../common" }
+platform-core-domain = { path = "../core-domain" }
+platform-events = { path = "../events" }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+async-trait.workspace = true
+tracing.workspace = true
+reqwest.workspace = true
+sqlx.workspace = true
+hmac.workspace = true
+sha2.workspace = true
+hex.workspace = true
+
+[dev-dependencies]
+platform-erp-integrations = { path = "../../../../erp/backend/erp-integrations" }
+platform-crm-integrations = { path = "../../../../crm/backend/crm-integrations" }
+platform-teli-integrations = { path = "../../../../teli/backend/teli-integrations" }

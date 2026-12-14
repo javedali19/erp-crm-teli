@@ -1,0 +1,19 @@
+pub mod accounting;
+pub mod autonomous_collections;
+pub mod collections;
+pub mod country_pack;
+pub mod documents;
+pub mod erp_inventory;
+pub mod invoice;
+pub mod ocr;
+pub mod payment;
+
+pub use accounting::*;
+pub use autonomous_collections::*;
+pub use collections::*;
+pub use country_pack::*;
+pub use documents::*;
+pub use erp_inventory::*;
+pub use invoice::*;
+pub use ocr::*;
+pub use payment::*;

@@ -1,0 +1,29 @@
+[package]
+name = "platform-core-api"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[lib]
+name = "platform_core_api"
+path = "src/lib.rs"
+
+[[bin]]
+name = "platform-core-api"
+path = "src/main.rs"
+
+[dependencies]
+platform-common = { path = "../common" }
+platform-db = { path = "../db" }
+platform-core-domain = { path = "../core-domain" }
+platform-events = { path = "../events" }
+tokio.workspace = true
+axum.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+tracing.workspace = true
+sqlx.workspace = true

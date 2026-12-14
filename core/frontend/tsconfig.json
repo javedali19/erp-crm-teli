@@ -1,0 +1,88 @@
+{
+    "compilerOptions":  {
+                            "target":  "ES2022",
+                            "lib":  [
+                                        "dom",
+                                        "dom.iterable",
+                                        "esnext"
+                                    ],
+                            "allowJs":  true,
+                            "skipLibCheck":  true,
+                            "strict":  true,
+                            "noEmit":  true,
+                            "esModuleInterop":  true,
+                            "module":  "esnext",
+                            "moduleResolution":  "node",
+                            "resolveJsonModule":  true,
+                            "isolatedModules":  true,
+                            "jsx":  "preserve",
+                            "incremental":  true,
+                            "plugins":  [
+                                            {
+                                                "name":  "next"
+                                            }
+                                        ],
+                            "paths":  {
+                                          "@/components/shared/*":  [
+                                                                        "../shared-web/src/components/shared/*"
+                                                                    ],
+                                          "@/components/erp/*":  [
+                                                                     "../../erp/frontend/src/components/erp/*"
+                                                                 ],
+                                          "@/components/crm/*":  [
+                                                                     "../../crm/frontend/src/components/crm/*"
+                                                                 ],
+                                          "@/components/teli/*":  [
+                                                                      "../../teli/frontend/src/components/teli/*"
+                                                                  ],
+                                          "@/lib/core/*":  [
+                                                               "../shared-web/src/lib/core/*"
+                                                           ],
+                                          "@/lib/erp/*":  [
+                                                              "../../erp/frontend/src/lib/erp/*"
+                                                          ],
+                                          "@/lib/crm/*":  [
+                                                              "../../crm/frontend/src/lib/crm/*"
+                                                          ],
+                                          "@/lib/teli/*":  [
+                                                               "../../teli/frontend/src/lib/teli/*"
+                                                           ],
+                                          "@erp/*":  [
+                                                         "../../erp/frontend/src/*"
+                                                     ],
+                                          "@crm/*":  [
+                                                         "../../crm/frontend/src/*"
+                                                     ],
+                                          "@teli/*":  [
+                                                          "../../teli/frontend/src/*"
+                                                      ],
+                                          "@/*":  [
+                                                      "./src/*"
+                                                  ],
+                                          "@nexus/platform-engine":  [
+                                                                         "../../core/platform-engine/src/index.ts"
+                                                                     ],
+                                          "@platform/contracts":  [
+                                                                      "../../core/contracts/src/index.ts"
+                                                                  ]
+                                      },
+                            "forceConsistentCasingInFileNames":  true,
+                            "typeRoots":  [
+                                              "./node_modules/@types",
+                                              "../../node_modules/@types"
+                                          ],
+                            "types":  [
+                                          "node"
+                                      ]
+                        },
+    "include":  [
+                    "next-env.d.ts",
+                    "**/*.ts",
+                    "**/*.tsx",
+                    ".next/types/**/*.ts"
+                ],
+    "exclude":  [
+                    "node_modules",
+                    "src/__tests__"
+                ]
+}

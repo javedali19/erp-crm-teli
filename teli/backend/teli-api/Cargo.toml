@@ -1,0 +1,31 @@
+[package]
+name = "platform-teli-api"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[lib]
+name = "platform_teli_api"
+path = "src/lib.rs"
+
+[[bin]]
+name = "platform-teli-api"
+path = "src/main.rs"
+
+[dependencies]
+platform-common = { path = "../../../core/backend/crates/common" }
+platform-db = { path = "../../../core/backend/crates/db" }
+platform-events = { path = "../../../core/backend/crates/events" }
+platform-core-api = { path = "../../../core/backend/crates/core-api" }
+platform-teli-domain = { path = "../teli-domain" }
+platform-teli-integrations = { path = "../teli-integrations" }
+tokio.workspace = true
+axum.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+tracing.workspace = true
+sqlx.workspace = true

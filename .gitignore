@@ -2,7 +2,13 @@
 node_modules/
 target/
 
-# Next.js build
+# Next.js build & runtime data
+.next/
+**/.next/
+**/out/
+**/build/
+*.tsbuildinfo
+.nexus-data/
 apps/web/.next/
 apps/web/out/
 apps/web/build/
@@ -23,6 +29,10 @@ infrastructure/terraform/.terraform/
 infrastructure/terraform/*.tfstate
 infrastructure/terraform/*.tfstate.backup
 infrastructure/terraform/*.tfvars
+core/infrastructure/terraform/.terraform/
+core/infrastructure/terraform/*.tfstate
+core/infrastructure/terraform/*.tfstate.backup
+core/infrastructure/terraform/*.tfvars
 
 # Logs & temp
 *.log

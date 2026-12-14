@@ -1,0 +1,24 @@
+[package]
+name = "platform-erp-integrations"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[dependencies]
+platform-common = { path = "../../../core/backend/crates/common" }
+platform-core-integrations = { path = "../../../core/backend/crates/core-integrations" }
+platform-erp-domain = { path = "../erp-domain" }
+platform-events = { path = "../../../core/backend/crates/events" }
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+async-trait.workspace = true
+tracing.workspace = true
+reqwest.workspace = true
+sqlx.workspace = true
+hmac.workspace = true
+sha2.workspace = true
+hex.workspace = true

@@ -1,0 +1,50 @@
+[workspace]
+resolver = "2"
+members = [
+    # Core Shared Platform
+    "core/backend/crates/common",
+    "core/backend/crates/db",
+    "core/backend/crates/events",
+    "core/backend/crates/worker",
+    "core/backend/crates/core-domain",
+    "core/backend/crates/core-integrations",
+    "core/backend/crates/core-api",
+    # ERP Pillar
+    "erp/backend/erp-domain",
+    "erp/backend/erp-integrations",
+    "erp/backend/erp-api",
+    # CRM Pillar
+    "crm/backend/crm-domain",
+    "crm/backend/crm-integrations",
+    "crm/backend/crm-api",
+    # TELI Pillar
+    "teli/backend/teli-domain",
+    "teli/backend/teli-integrations",
+    "teli/backend/teli-api",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Enterprise Engineering Team"]
+license = "MIT"
+
+[workspace.dependencies]
+tokio = { version = "1.38", features = ["full"] }
+axum = { version = "0.7", features = ["json", "macros"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace", "catch-panic"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sqlx = { version = "0.7", features = ["runtime-tokio-native-tls", "postgres", "uuid", "chrono", "json"] }
+uuid = { version = "1.8", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+thiserror = "1.0"
+anyhow = "1.0"
+async-trait = "0.1"
+reqwest = { version = "0.12", features = ["json"] }
+hmac = "0.12"
+sha2 = "0.10"
+hex = "0.4"

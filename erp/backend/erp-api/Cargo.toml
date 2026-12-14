@@ -1,0 +1,31 @@
+[package]
+name = "platform-erp-api"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+
+[lib]
+name = "platform_erp_api"
+path = "src/lib.rs"
+
+[[bin]]
+name = "platform-erp-api"
+path = "src/main.rs"
+
+[dependencies]
+platform-common = { path = "../../../core/backend/crates/common" }
+platform-db = { path = "../../../core/backend/crates/db" }
+platform-events = { path = "../../../core/backend/crates/events" }
+platform-core-api = { path = "../../../core/backend/crates/core-api" }
+platform-erp-domain = { path = "../erp-domain" }
+platform-erp-integrations = { path = "../erp-integrations" }
+tokio.workspace = true
+axum.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+tracing.workspace = true
+sqlx.workspace = true
